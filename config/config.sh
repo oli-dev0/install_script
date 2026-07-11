@@ -20,7 +20,7 @@ APT_APPS=(
     "tree"
     "unrar"
     "ksnip"
-    "mailspring"
+    "thunderbird"
     "spotify-client"
     "simplenote"
     "ufw"

@@ -1,81 +1,48 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2034
 
 required_commands apt-get dpkg find grep sudo touch
 
-apps_apt_cache_is_clean() {
-    ! find /var/cache/apt/archives -maxdepth 1 -type f \( -name '*.deb' -o -name '*.bin' \) | grep -q .
+apt_update_completed() {
+    [[ -f "$BACKUP_RUN_DIR/apt-update.done" ]]
 }
 
-apps_autoremove_is_not_needed() {
-    ! sudo apt-get -s autoremove | grep -Eq '^Remv '
+update_apt() {
+    sudo apt-get update && touch "$BACKUP_RUN_DIR/apt-update.done"
 }
 
 apt_package_is_installed() {
-    local package="$1"
-
-    dpkg -s "$package" >/dev/null 2>&1
+    dpkg -s "$1" >/dev/null 2>&1
 }
 
 install_apt_package() {
-    local package="$1"
-
-    sudo apt-get install -y "$package"
+    sudo apt-get install -y "$1"
 }
 
-run_apt_package_step() {
-    local package="$1"
-    local quoted_package
-
-    quoted_package="$(shell_quote "$package")"
-
-    run_step \
-        "Install $package" \
-        "install_apt_package $quoted_package" \
-        "apt_package_is_installed $quoted_package" \
-        "critical"
+apt_cache_is_clean() {
+    ! find /var/cache/apt/archives -maxdepth 1 -type f \( -name '*.deb' -o -name '*.bin' \) | grep -q .
 }
 
-apps_apt_update_completed() {
-    [[ -f "$BACKUP_RUN_DIR/apps-apt-update.done" ]]
-}
-
-run_apps_apt_update() {
-    sudo apt-get update
-    touch "$BACKUP_RUN_DIR/apps-apt-update.done"
-}
-
-clean_apps_apt_cache() {
+clean_apt_cache() {
     sudo apt-get clean
+}
+
+apt_autoremove_is_not_needed() {
+    ! sudo apt-get -s autoremove | grep -Eq '^Remv '
 }
 
 remove_unused_apt_packages() {
     sudo apt-get autoremove -y
 }
 
-APPS_PRE_INSTALL_STEPS=(
-    "Update apt package index|run_apps_apt_update|apps_apt_update_completed|critical"
-)
+section_start "Application Installs"
 
-APPS_POST_INSTALL_STEPS=(
-    "Clean apt cache|clean_apps_apt_cache|apps_apt_cache_is_clean|optional"
-    "Remove unused apt packages|remove_unused_apt_packages|apps_autoremove_is_not_needed|optional"
-)
+step "Update apt package index" apt_update_completed update_apt critical
 
-APPS_SECTION_TOTAL=$(( \
-    ${#APT_APPS[@]} + \
-    $(declared_array_length "APPS_PRE_INSTALL_STEPS") + \
-    $(declared_array_length "APPS_POST_INSTALL_STEPS") \
-))
-
-section_start "Application Installs" "$APPS_SECTION_TOTAL"
-
-run_custom_steps_from_entries "APPS_PRE_INSTALL_STEPS"
-
-for app in "${APT_APPS[@]}"; do
-    run_apt_package_step "$app"
+for package in "${APT_APPS[@]}"; do
+    step "Install $package" apt_package_is_installed install_apt_package critical "$package"
 done
 
-run_custom_steps_from_entries "APPS_POST_INSTALL_STEPS"
+step "Clean apt cache" apt_cache_is_clean clean_apt_cache optional
+step "Remove unused apt packages" apt_autoremove_is_not_needed remove_unused_apt_packages optional
 
 section_end "Application Installs"

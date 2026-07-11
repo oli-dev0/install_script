@@ -90,7 +90,7 @@ The installer currently leaves manual reminders for a few things that are either
 
 - add the WireGuard `.conf` file in `/etc/wireguard/`
 - check Telegram install source
-- connect Mailspring accounts
+- connect Thunderbird accounts
 - set up Chrome profiles
 - set up pinned apps on the panel
 - verify the Timeshift drive
@@ -111,7 +111,7 @@ Some of the current tracked defaults:
 - projects directory: `~/Coding`
 - timezone: `Europe/Brussels`
 - display layout uses `HDMI-1` as primary and `eDP-1` to the right
-- installed apps currently include `git`, `curl`, `wget`, `jq`, `htop`, `tree`, `unrar`, `ksnip`, `mailspring`, `spotify-client`, `simplenote`, `ufw`, and `wireguard`
+- installed apps currently include `git`, `curl`, `wget`, `jq`, `htop`, `tree`, `unrar`, `ksnip`, `thunderbird`, `spotify-client`, `simplenote`, `ufw`, and `wireguard`
 
 ## Validation
 

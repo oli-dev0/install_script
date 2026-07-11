@@ -4,7 +4,7 @@
   - ls -l /etc/wireguard/auth.conf
     - -rw------- 1 root root ... /etc/wireguard/auth.conf
 - check telegram snap or flatpak install
-- connect outlook to mailspring
+- connect emails to thunderbird
 - setup all Chrome profiles (work and oli)
 - setup pinned apps on panel
 - verify timeshift drive

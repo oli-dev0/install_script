@@ -9,20 +9,32 @@ display_internal_offset_x() {
 display_layout_is_configured() {
     local offset external internal
 
-    offset="$(display_internal_offset_x)"
     external="$(xrandr --query | grep "^${DISPLAY_EXTERNAL_OUTPUT} connected primary" || true)"
     internal="$(xrandr --query | grep "^${DISPLAY_INTERNAL_OUTPUT} connected" || true)"
 
     [[ "$external" == *"${DISPLAY_RESOLUTION}+0+0"* ]] || return 1
     [[ "$external" == *"(normal "* ]] || return 1
+
+    if [[ "$DISPLAY_INTERNAL_ENABLED" != true ]]; then
+        [[ ! "$internal" =~ [0-9]+x[0-9]+\+[0-9]+\+[0-9]+ ]]
+        return
+    fi
+
+    offset="$(display_internal_offset_x)"
     [[ "$internal" == *"${DISPLAY_RESOLUTION}+${offset}+0"* ]] || return 1
     [[ "$internal" == *"(normal "* ]]
 }
 
 apply_display_layout() {
-    xrandr \
-        --output "$DISPLAY_EXTERNAL_OUTPUT" --primary --mode "$DISPLAY_RESOLUTION" --rate "$DISPLAY_REFRESH_RATE" --rotate normal \
-        --output "$DISPLAY_INTERNAL_OUTPUT" --mode "$DISPLAY_RESOLUTION" --rate "$DISPLAY_REFRESH_RATE" --right-of "$DISPLAY_EXTERNAL_OUTPUT" --rotate normal
+    if [[ "$DISPLAY_INTERNAL_ENABLED" == true ]]; then
+        xrandr \
+            --output "$DISPLAY_EXTERNAL_OUTPUT" --primary --mode "$DISPLAY_RESOLUTION" --rate "$DISPLAY_REFRESH_RATE" --rotate normal \
+            --output "$DISPLAY_INTERNAL_OUTPUT" --mode "$DISPLAY_RESOLUTION" --rate "$DISPLAY_REFRESH_RATE" --right-of "$DISPLAY_EXTERNAL_OUTPUT" --rotate normal
+    else
+        xrandr \
+            --output "$DISPLAY_EXTERNAL_OUTPUT" --primary --mode "$DISPLAY_RESOLUTION" --rate "$DISPLAY_REFRESH_RATE" --rotate normal \
+            --output "$DISPLAY_INTERNAL_OUTPUT" --off
+    fi
 }
 
 section_start "Display Settings"

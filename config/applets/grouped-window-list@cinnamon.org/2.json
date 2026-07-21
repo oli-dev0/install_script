@@ -70,14 +70,6 @@
                 "enable-app-button-dragging"
             ]
         },
-        "thumbnailsPage": {
-            "type": "page",
-            "title": "Thumbnails",
-            "sections": [
-                "thumbnailsSection",
-                "hoverPeekSection"
-            ]
-        },
         "thumbnailsSection": {
             "type": "section",
             "title": "Thumbnails",
@@ -374,6 +366,7 @@
             "org.gnome.Terminal.desktop"
         ],
         "value": [
+            "thunderbird.desktop",
             "chrome-jjladdjbkdeahgobbelfjjljnohghojn-Profile_3.desktop",
             "google-chrome.desktop",
             "chrome-halfjlecfjhcegcofdjaihpignibkbhp-Profile_3.desktop",

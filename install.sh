@@ -32,7 +32,7 @@ main() {
     print_header
     warn_if_not_linux_mint_cinnamon
     ask_yes_no "Start the install?" y || { echo "Install cancelled."; exit 0; }
-
+    
     request_sudo
     run_all_sections
     print_summary

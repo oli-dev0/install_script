@@ -258,7 +258,7 @@ warn_if_not_linux_mint_cinnamon() {
 request_sudo() {
     local password
 
-    echo "Some steps may require sudo. Checking access now."
+    echo -e "\nSome steps may require sudo. Checking access now."
     if [[ "$DRY_RUN" == true ]]; then
         echo -e "${YELLOW}SKIP Dry-run: sudo authentication${RESET}"
         return 0

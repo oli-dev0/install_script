@@ -21,6 +21,7 @@ APT_APPS=(
     "tree"
     "unrar"
     "ksnip"
+    "sshfs"
     "thunderbird"
     "spotify-client"
     "simplenote"
